@@ -56,7 +56,8 @@
   .iconBtn:active{transform:scale(.92)}
 
   /* ── board ── */
-  #boardWrap{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:2px 0}
+  #playArea{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:12px}
+  #boardWrap{flex:0 0 auto;display:flex;align-items:center;justify-content:center}
   #board{
     position:relative;border-radius:18px;
     background:linear-gradient(180deg,#182144,#111834);
@@ -199,11 +200,13 @@
     <button id="muteBtn" class="iconBtn" aria-label="소리 켜기/끄기">🔊</button>
   </header>
 
-  <div id="boardWrap">
-    <div id="board"><div id="grid"></div><div id="fx"></div></div>
-  </div>
+  <div id="playArea">
+    <div id="boardWrap">
+      <div id="board"><div id="grid"></div><div id="fx"></div></div>
+    </div>
 
-  <div id="tray"></div>
+    <div id="tray"></div>
+  </div>
   <div class="hint">블록을 끌어다 보드에 놓으세요</div>
 </div>
 
@@ -345,6 +348,7 @@
   const fxEl     = document.getElementById('fx');
   const boardEl  = document.getElementById('board');
   const wrapEl   = document.getElementById('boardWrap');
+  const playAreaEl = document.getElementById('playArea');
   const trayEl   = document.getElementById('tray');
   const scoreEl  = document.getElementById('scoreEl');
   const bestEl   = document.getElementById('bestEl');
@@ -959,7 +963,9 @@
 
   /* ───────── 레이아웃 ───────── */
   function layout(){
-    const size = Math.floor(Math.max(220, Math.min(wrapEl.clientWidth, wrapEl.clientHeight)));
+    const trayH = trayEl.offsetHeight || 112;
+    const availH = playAreaEl.clientHeight - trayH - 12;
+    const size = Math.floor(Math.max(220, Math.min(playAreaEl.clientWidth, availH)));
     boardEl.style.width  = size+'px';
     boardEl.style.height = size+'px';
     S.cellSize = size - 12;
