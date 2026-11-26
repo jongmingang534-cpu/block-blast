@@ -862,7 +862,7 @@
     audioReady();
 
     const m = boardMetrics();
-    const lift = (e.pointerType === 'touch') ? m.pitch*1.15 : 0;
+    const lift = (e.pointerType === 'touch') ? m.pitch*0.95 : 0;
     S.drag = { idx: idx, piece: piece, lift: lift, startX: e.clientX, startY: e.clientY, moved: false };
 
     try{ e.currentTarget.setPointerCapture(e.pointerId); }catch(err){}
