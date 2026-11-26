@@ -54,6 +54,11 @@
     display:flex;align-items:center;justify-content:center;transition:transform .12s
   }
   .iconBtn:active{transform:scale(.92)}
+  .iconBtn svg{display:block;color:#dfe7ff}
+  .iconBtn .icoOff{display:none}
+  .iconBtn.muted .icoOn{display:none}
+  .iconBtn.muted .icoOff{display:block}
+  .iconBtn.muted svg{color:#8b98bf}
 
   /* ── board ── */
   #playArea{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:12px}
@@ -196,7 +201,10 @@
       <div class="stat best"><b id="bestEl">0</b><span>최고</span></div>
       <div class="stat combo" id="comboBadge"><b id="comboVal">x2</b><span>콤보</span></div>
     </div>
-    <button id="muteBtn" class="iconBtn" aria-label="소리 켜기/끄기">🔊</button>
+    <button id="muteBtn" class="iconBtn" aria-label="소리 켜기/끄기" aria-pressed="false">
+      <svg class="icoOn" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"></polygon><path d="M15.6 8.6a5 5 0 0 1 0 6.8"></path><path d="M18.6 5.6a9 9 0 0 1 0 12.8"></path></svg>
+      <svg class="icoOff" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"></polygon><line x1="15.5" y1="9.5" x2="20.5" y2="14.5"></line><line x1="20.5" y1="9.5" x2="15.5" y2="14.5"></line></svg>
+    </button>
   </header>
 
   <div id="playArea">
@@ -515,7 +523,8 @@
   function updateHUD(){
     scoreEl.textContent = S.score.toLocaleString('ko-KR');
     bestEl.textContent  = S.best.toLocaleString('ko-KR');
-    muteBtn.textContent = S.muted ? '🔇' : '🔊';
+    muteBtn.classList.toggle('muted', S.muted);
+    muteBtn.setAttribute('aria-pressed', S.muted ? 'true' : 'false');
     if(S.combo >= 2){
       comboVal.textContent = 'x'+S.combo;
       comboBadge.classList.add('on');
